@@ -31,7 +31,7 @@ e.g. Alive is a true ''common'' item that can have collision with another Item w
 
 Here is an example of the collision problem, solved by DBforBIX automatically introducing a prefix that is always in the form of:
 
-'''<db type>.itemkey'''
+'''`<db type>.itemkey`'''
 
 <dbtype> can be Oracle, MySQL, PostgreSQL, DB2, MSSQL and are predefined (you don't need to configure  or modify anything)
 
