@@ -33,12 +33,12 @@ Here is an example of the collision problem, solved by DBforBIX automatically in
 
 '''`<db type>.itemkey`'''
 
-<dbtype> can be Oracle, MySQL, PostgreSQL, DB2, MSSQL and are predefined (you don't need to configure  or modify anything)
+`<dbtype>` can be Oracle, MySQL, PostgreSQL, DB2, MSSQL and are predefined (you don't need to configure  or modify anything)
 
 # Requirements
 To use DBforBIX, you will require the following on your Zabbix Server:
-* Zabbix 1.8.x Server
-* Java Runtime Environment 6
+* Zabbix 1.8.x Server or newer
+* Java Runtime Environment 7
 * DBforBIX distribution binaries
 
 Current known successfully tested DBforBIX host platforms:
