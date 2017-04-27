@@ -1,8 +1,8 @@
-Welcome to DBforBix wiki!
+#Welcome to DBforBix wiki!#
 
 DBforBix is the DB monitoring tool for Zabbix. It works like an active Zabbix Proxy by getting configuration from Zabbix Server and sending the results back.
 
-Key features/aims of DBforBix
+##Key features/aims of DBforBix##
 
 Closest integration with Zabbix Web interface. You can control DB monitoring with DBforBix just like it were ordinary Zabbix Proxy.
 As a consequence of p.1, DBforBix updates its configuration and behaviour on the fly.
@@ -13,7 +13,7 @@ DBforBix checks hosts statuses and stop monitoring for disabled hosts and start 
 DBforBix process nodata events by returning default configurable values.
 DBforBix is able to monitor as many different DB types as JDBC technology can, but tested only on MySQL and Oracle DBs for now.
 One instance of DBforBix can handle several different Zabbix Servers with different hosts/items configurations at a time, i.e. it can be a Zabbix Proxy for multiple Zabbix Servers.
-Known drawbacks
+##Known drawbacks##
 
 Not all useful fields in Zabbix items Web Interface are used, e.g. "Update interval".
 Main configuration is situated in "SQL query field" of "Database monitor" item type in XML format which is not very convenient for humans.
@@ -45,7 +45,7 @@ That's all. Run DBforBix from $BASEDIR with the following command:
 
 java -jar dbforbix_run_2.3-beta.jar -b `pwd` -a start
 
-Some explanation
+##Some explanation##
 
 After start DBforBix finds file config.properties in $BASEDIR/conf directory and read it. Then it connects to defined Zabbix Server as Zabbix Proxy and find enabled hosts with item keys ending with .*DB4bix.config (dot and star here represent any symbols). This key have to have 2 parameters:
 .*DB4bix.config[<someid>,{$DSN}] 
