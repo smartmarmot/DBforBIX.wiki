@@ -4,36 +4,37 @@ DBforBix is the DB monitoring tool for Zabbix. It works like an active Zabbix Pr
 
 ## Key features/aims of DBforBix
 
-Closest integration with Zabbix Web interface. You can control DB monitoring with DBforBix just like it were ordinary Zabbix Proxy.
-As a consequence of p.1, DBforBix updates its configuration and behaviour on the fly.
-DBforBix supports Low Level Discovery.
-DBforBix supports multirow and multicolumn selects from databases. This feature greatly improves effeciency of DB monitoring.
-DBforBix understands and resolves Host/Templates macros (i.e. {$DSN}, {$ANY_OTHER_STUFF}, etc.)
-DBforBix checks hosts statuses and stop monitoring for disabled hosts and start for enabled.
-DBforBix process nodata events by returning default configurable values.
-DBforBix is able to monitor as many different DB types as JDBC technology can, but tested only on MySQL and Oracle DBs for now.
-One instance of DBforBix can handle several different Zabbix Servers with different hosts/items configurations at a time, i.e. it can be a Zabbix Proxy for multiple Zabbix Servers.
+* Closest integration with Zabbix Web interface. You can control DB monitoring with DBforBix just like it were ordinary Zabbix Proxy.
+* As a consequence of p.1, DBforBix updates its configuration and behaviour on the fly.
+* DBforBix supports Low Level Discovery.
+* DBforBix supports multirow and multicolumn selects from databases. This feature greatly improves effeciency of DB monitoring.
+* DBforBix understands and resolves Host/Templates macros (i.e. {$DSN}, {$ANY_OTHER_STUFF}, etc.)
+* DBforBix checks hosts statuses and stop monitoring for disabled hosts and start for enabled.
+* DBforBix process nodata events by returning default configurable values.
+* DBforBix is able to monitor as many different DB types as JDBC technology can, but tested only on MySQL and Oracle DBs for now.
+* One instance of DBforBix can handle several different Zabbix Servers with different hosts/items configurations at a time, i.e. it can be a Zabbix Proxy for multiple Zabbix Servers.
+
 ## Known drawbacks
 
-Not all useful fields in Zabbix items Web Interface are used, e.g. "Update interval".
-Main configuration is situated in "SQL query field" of "Database monitor" item type in XML format which is not very convenient for humans.
-Symbols ">" and "<" in SQL queries should be converted to HTML equivalents &gt; and &lt;.
-Configuration milestones
+* Not all useful fields in Zabbix items Web Interface are used, e.g. "Update interval".
+* Main configuration is situated in "SQL query field" of "Database monitor" item type in XML format which is not very convenient for humans.
+* Symbols ">" and "<" in SQL queries should be converted to HTML equivalents &gt; and &lt;. Configuration milestones
 
-Create new Proxy in Zabbix Web interface for DBforBix, e.g. name it DBforBix.
+# Configuration milestones
+* Create new Proxy in Zabbix Web interface for DBforBix, e.g. name it DBforBix.
 
-Choose server and location on filesystem (BASE DIRECTORY) where dbforbix_run_XXX.jar has to be placed.
+* Choose server and location on filesystem (BASE DIRECTORY) where dbforbix_run_XXX.jar has to be placed.
 
-Copy db4bix dist to $BASEDIR
+* Copy db4bix dist to $BASEDIR
 
 Edit configuration files $BASEDIR/log4j.properties and $BASEDIR/conf/config.properties:
-4.1 $BASEDIR/log4j.properties controls log4j logger subsystem
-4.2 In $BASEDIR/conf/config.properties you have to define: 
-4.2.1 Zabbix server host (ZabbixServer.Zabbix1.Address). Zabbix1 here is formal name of Zabbix Server instance. You may choose any other identifier you want, but keep it the same through the Zabbix Server options definition. Also you can create several Zabbix Servers (e.g. Zabbix2, Zabbix3, etc.) definitions. DBforBix will try to handle (became their Zabbix Proxy) them all.
-4.2.2 Zabbix Server trapper port (ZabbixServer.Zabbix1.Port, 10051 by default)
-4.2.3 Zabbix Proxy name, in accordance with p.1 - DBforBix (ZabbixServer.Zabbix1.ProxyName). It should be the same as you created in Zabbix Web Interface.
-4.2.4 List of predefined DB names, which you will describe later in this file and declare in Zabbix Web Interface as value of host/template macro {$DSN} (ZabbixServer.Zabbix1.DBList=MYSQLDB1,ORADB1). Here we name DBs MYSQLDB1 and ORADB1 for example. You can choose any other name you want. You may create any longer list of databases.
-4.2.5 Define each database that you have included in DB list above: see examples for MySQL, Oracle DBs
+1. $BASEDIR/log4j.properties controls log4j logger subsystem
+1.2 In $BASEDIR/conf/config.properties you have to define: 
+1.2.1 Zabbix server host (ZabbixServer.Zabbix1.Address). Zabbix1 here is formal name of Zabbix Server instance. You may choose any other identifier you want, but keep it the same through the Zabbix Server options definition. Also you can create several Zabbix Servers (e.g. Zabbix2, Zabbix3, etc.) definitions. DBforBix will try to handle (became their Zabbix Proxy) them all.
+1.2.2 Zabbix Server trapper port (ZabbixServer.Zabbix1.Port, 10051 by default)
+1.2.3 Zabbix Proxy name, in accordance with p.1 - DBforBix (ZabbixServer.Zabbix1.ProxyName). It should be the same as you created in Zabbix Web Interface.
+1.2.4 List of predefined DB names, which you will describe later in this file and declare in Zabbix Web Interface as value of host/template macro {$DSN} (ZabbixServer.Zabbix1.DBList=MYSQLDB1,ORADB1). Here we name DBs MYSQLDB1 and ORADB1 for example. You can choose any other name you want. You may create any longer list of databases.
+1.2.5 Define each database that you have included in DB list above: see examples for MySQL, Oracle DBs
 
 Import templates for MySQL and/or Oracle DB types to your Zabbix Server through Zabbix Web interface
 
