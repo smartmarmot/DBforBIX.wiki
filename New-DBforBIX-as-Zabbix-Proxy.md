@@ -1,5 +1,5 @@
 # Welcome to DBforBix wiki!
-**NOTE: **Since the version 2.4 DBforBIX act as a Zabbix Proxy, so it is incompatible with the old DBforBIX 2.2. You can find all the previous version here https://github.com/smartmarmot/DBforBIX/tree/master/archive .<br>
+**NOTE:** Since the version 2.4 DBforBIX act as a Zabbix Proxy, so it is incompatible with the old DBforBIX 2.2. You can find all the previous version here https://github.com/smartmarmot/DBforBIX/tree/master/archive .<br>
 DBforBix is the DB monitoring tool for Zabbix. It works like an active **Zabbix Proxy** by getting configuration from Zabbix Server and sending the results back.<br>
 ## Key features/aims of DBforBix
 1. Closest integration with Zabbix Web interface. You can control DB monitoring with DBforBix just like it were ordinary Zabbix Proxy.
